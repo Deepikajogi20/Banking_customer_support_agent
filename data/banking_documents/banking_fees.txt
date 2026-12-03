@@ -1,0 +1,58 @@
+
+DOCUMENT: SMARTBANK BANKING FEES AND CHARGES
+CATEGORY: Fees and Charges
+BANK: SmartBank (Fictional Sample Bank)
+
+1. GENERAL INFORMATION
+
+Banks may charge fees for certain products and services.
+
+Charges depend on the account variant, card type, transaction category, and applicable bank policy.
+
+2. POSSIBLE BANKING CHARGES
+
+Examples include:
+- Debit card annual maintenance charges.
+- ATM transactions beyond permitted limits.
+- Account maintenance charges, where applicable.
+- Demand draft charges.
+- Cheque book charges, where applicable.
+- Certain fund transfer charges.
+- Foreign currency transaction charges.
+
+3. MINIMUM BALANCE CHARGES
+
+Some account variants may have minimum balance requirements.
+
+Any applicable non-maintenance charges depend on the account's official terms and conditions.
+
+4. CREDIT CARD CHARGES
+
+Possible credit card charges include:
+- Annual membership fee.
+- Late payment fee.
+- Cash advance fee.
+- Foreign currency transaction fee.
+- Interest on outstanding balances.
+- Other applicable service charges.
+
+5. LOAN CHARGES
+
+Possible loan-related charges include:
+- Processing fee.
+- Documentation fee.
+- Late payment charges.
+- Foreclosure or prepayment charges, where applicable.
+- Other charges specified in the loan agreement.
+
+6. FOREIGN TRANSACTION CHARGES
+
+International transactions may involve currency conversion and applicable bank or network fees.
+
+7. IMPORTANT POLICY
+
+This sample document does not contain actual SmartBank charges or rates.
+
+The AI assistant must never invent fee amounts or percentages.
+
+If a customer asks for a specific charge, explain that the applicable amount must be verified using the latest official bank schedule of charges or an authorized bank representative.

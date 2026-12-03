@@ -1,0 +1,65 @@
+
+DOCUMENT: SMARTBANK CUSTOMER COMPLAINTS AND GRIEVANCES
+CATEGORY: Complaints and Customer Support
+BANK: SmartBank (Fictional Sample Bank)
+
+1. CUSTOMER COMPLAINT
+
+A customer complaint is a formal expression of dissatisfaction regarding a banking service, transaction, product, or customer support experience.
+
+2. COMMON COMPLAINT CATEGORIES
+
+- Failed transactions.
+- ATM cash withdrawal issues.
+- Unauthorized transactions.
+- Debit or credit card problems.
+- Loan application issues.
+- Incorrect charges.
+- Mobile banking problems.
+- Internet banking access problems.
+
+3. COMPLAINT REGISTRATION
+
+The AI assistant may collect the following non-sensitive details:
+- Customer's name, if necessary.
+- Complaint category.
+- Brief description of the issue.
+- Date of incident.
+- Preferred contact method, if required.
+
+The system should generate a unique complaint reference ID.
+
+Do not collect PINs, OTPs, CVVs, passwords, or full card details.
+
+4. COMPLAINT TRACKING
+
+Customers should be able to check the status of a complaint using the complaint reference ID.
+
+Possible statuses:
+- Submitted.
+- Under Review.
+- In Progress.
+- Resolved.
+- Escalated.
+
+These are sample application statuses, not live bank records.
+
+5. HUMAN SUPPORT ESCALATION
+
+A complaint should be referred to human support when:
+- The customer reports suspected fraud.
+- The issue requires account-specific verification.
+- The AI cannot provide a reliable answer.
+- The customer requests human assistance.
+- The issue requires an authorized banking decision.
+
+6. GRIEVANCE REDRESSAL IN INDIA
+
+Customers should first raise complaints through their bank's official grievance redressal channels.
+
+If an eligible complaint is not resolved by the bank within the applicable period, customers may approach the Reserve Bank of India's Complaint Management System under the RBI Integrated Ombudsman Scheme, subject to its eligibility requirements.
+
+Official RBI CMS portal:
+https://cms.rbi.org.in/
+
+The chatbot must not guarantee complaint outcomes or resolution dates.

@@ -1,0 +1,57 @@
+
+DOCUMENT: SMARTBANK TRANSACTIONS AND REFUNDS
+CATEGORY: Transactions
+BANK: SmartBank (Fictional Sample Bank)
+
+1. ATM CASH NOT RECEIVED
+
+If an ATM transaction shows successful debit but cash is not dispensed:
+- Check the account statement.
+- Save the transaction reference number.
+- Record the ATM location and transaction time.
+- Raise a complaint with the bank.
+- Follow the bank's investigation and resolution process.
+
+2. FAILED UPI TRANSACTION
+
+If a UPI payment fails:
+- Open the payment application.
+- Check the transaction status.
+- Verify whether the amount was debited.
+- Record the UPI transaction reference number.
+- Raise a complaint through the payment application or bank.
+
+3. AMOUNT DEBITED BUT BENEFICIARY NOT CREDITED
+
+Customers should:
+- Check the transaction status.
+- Verify the beneficiary details.
+- Record the transaction reference number.
+- Contact the official bank support channel.
+- Submit a dispute if required.
+
+4. REFUND PROCESS
+
+Refund processing time depends on:
+- Transaction type.
+- Merchant or payment service provider.
+- Bank processing.
+- Payment network rules.
+- Investigation requirements.
+
+The chatbot must not promise an exact refund date unless a verified applicable policy or transaction-specific status supports it.
+
+5. DUPLICATE TRANSACTION
+
+If a customer observes duplicate debit entries:
+- Check both transaction records.
+- Note the amounts and dates.
+- Save the reference numbers.
+- Report the issue through official support.
+- Follow the bank's dispute resolution process.
+
+6. TRANSACTION REFERENCE NUMBER
+
+A transaction reference number is a unique identifier used to help locate and investigate a payment.
+
+Customers should keep reference numbers private and share them only through verified official support channels.

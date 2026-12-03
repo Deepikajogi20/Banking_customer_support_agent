@@ -1,0 +1,11 @@
+
+venv/
+.env
+__pycache__/
+*.pyc
+vectorstore/*
+!vectorstore/.gitkeep
+database/*.db
+models/*
+.streamlit/secrets.toml
+.DS_Store

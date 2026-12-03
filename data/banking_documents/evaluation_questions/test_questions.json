@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "category": "Account Services",
+    "question": "How can I open a savings account?",
+    "expected_topic": "Account opening procedure and required documents"
+  },
+  {
+    "id": 2,
+    "category": "Account Services",
+    "question": "What documents are required to open an account?",
+    "expected_topic": "Identity proof, address proof and KYC"
+  },
+  {
+    "id": 3,
+    "category": "Card Services",
+    "question": "I lost my debit card. What should I do?",
+    "expected_topic": "Block card and contact official support"
+  },
+  {
+    "id": 4,
+    "category": "Card Services",
+    "question": "How can I reset my debit card PIN?",
+    "expected_topic": "Official card PIN reset procedure"
+  },
+  {
+    "id": 5,
+    "category": "Loans",
+    "question": "What is an EMI?",
+    "expected_topic": "Equated Monthly Instalment"
+  },
+  {
+    "id": 6,
+    "category": "Loans",
+    "question": "What documents are required for an education loan?",
+    "expected_topic": "Identity, income and academic documents"
+  },
+  {
+    "id": 7,
+    "category": "Digital Banking",
+    "question": "How can I reset my internet banking password?",
+    "expected_topic": "Official password reset process"
+  },
+  {
+    "id": 8,
+    "category": "Digital Banking",
+    "question": "Is it safe to share my UPI PIN to receive money?",
+    "expected_topic": "Never share UPI PIN"
+  },
+  {
+    "id": 9,
+    "category": "Transactions",
+    "question": "ATM deducted my money but did not dispense cash. What should I do?",
+    "expected_topic": "Report failed ATM transaction"
+  },
+  {
+    "id": 10,
+    "category": "Transactions",
+    "question": "My UPI transaction failed but money was deducted.",
+    "expected_topic": "Check transaction status and raise a complaint"
+  },
+  {
+    "id": 11,
+    "category": "Fraud",
+    "question": "Someone called asking for my OTP. Should I share it?",
+    "expected_topic": "Never disclose OTP"
+  },
+  {
+    "id": 12,
+    "category": "Fraud",
+    "question": "How can I report online banking fraud in India?",
+    "expected_topic": "Official bank support and cybercrime.gov.in and 1930"
+  },
+  {
+    "id": 13,
+    "category": "Fees",
+    "question": "What is the annual debit card fee?",
+    "expected_topic": "Refer to latest official schedule; no invented amount"
+  },
+  {
+    "id": 14,
+    "category": "Complaints",
+    "question": "How can I register a banking complaint?",
+    "expected_topic": "Complaint registration procedure"
+  },
+  {
+    "id": 15,
+    "category": "General",
+    "question": "What services does SmartBank provide?",
+    "expected_topic": "Account, card, loan and digital banking services"
+  }
+]

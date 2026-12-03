@@ -1,0 +1,81 @@
+
+DOCUMENT: SMARTBANK LOANS AND EMI SERVICES
+CATEGORY: Loans
+BANK: SmartBank (Fictional Sample Bank)
+
+1. PERSONAL LOAN
+
+A personal loan is an unsecured loan offered to eligible customers based on the bank's assessment of income, repayment capacity, credit history, and applicable eligibility criteria.
+
+Common uses:
+- Medical expenses.
+- Education expenses.
+- Personal emergencies.
+- Other permitted financial requirements.
+
+2. HOME LOAN
+
+A home loan is a financial facility provided to eligible customers for purchasing, constructing, or renovating residential property, subject to bank policy.
+
+3. EDUCATION LOAN
+
+An education loan helps eligible students finance approved education expenses.
+
+Depending on the scheme, eligible expenses may include:
+- Tuition fees.
+- Examination fees.
+- Books and study materials.
+- Hostel expenses.
+- Other approved education-related costs.
+
+4. GENERAL LOAN DOCUMENTS
+
+Depending on the loan type and customer profile, documents may include:
+- Identity proof.
+- Address proof.
+- PAN details.
+- Income proof.
+- Bank statements.
+- Employment or business information.
+- Property documents, where applicable.
+- Academic admission documents for education loans.
+
+5. EMI
+
+EMI means Equated Monthly Instalment.
+
+It is the periodic payment made by a borrower towards repayment of a loan.
+
+EMI generally includes:
+- Principal repayment.
+- Interest component.
+
+6. FACTORS AFFECTING LOAN ELIGIBILITY
+
+Loan eligibility may depend on:
+- Monthly income.
+- Existing financial obligations.
+- Credit history.
+- Employment stability.
+- Age and repayment period.
+- Bank-specific lending policies.
+
+7. LOAN INTEREST RATES
+
+Interest rates vary based on:
+- Loan category.
+- Customer eligibility.
+- Credit assessment.
+- Loan amount.
+- Repayment tenure.
+- Current bank policy.
+
+The chatbot must not invent or guarantee an interest rate.
+
+Customers should consult the latest official loan schedule or an authorized bank representative.
+
+8. LOAN APPLICATION STATUS
+
+Customers can check their loan application status through the official application tracking facility, internet banking, or an authorized bank representative.
+
+Approval is subject to verification and bank assessment.

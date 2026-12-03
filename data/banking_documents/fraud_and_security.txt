@@ -1,0 +1,69 @@
+
+DOCUMENT: SMARTBANK FRAUD PREVENTION AND SECURITY
+CATEGORY: Fraud and Security
+BANK: SmartBank (Fictional Sample Bank)
+
+1. WHAT IS BANKING FRAUD?
+
+Banking fraud involves unauthorized or deceptive activities intended to steal money or confidential financial information.
+
+Common examples:
+- Phishing messages.
+- Fake customer support calls.
+- UPI payment scams.
+- Fake KYC update links.
+- OTP sharing scams.
+- Remote-access application scams.
+- Unauthorized card transactions.
+
+2. PHISHING ATTACKS
+
+Phishing occurs when criminals use fake websites, emails, or messages to obtain confidential customer information.
+
+Customers should:
+- Avoid clicking suspicious links.
+- Verify the website address.
+- Never share passwords or OTPs.
+- Report suspicious communications.
+
+3. FAKE BANK CUSTOMER SUPPORT
+
+Fraudsters may impersonate bank employees and request confidential information.
+
+Customers must never disclose:
+- ATM PIN.
+- UPI PIN.
+- CVV.
+- Internet banking password.
+- OTP.
+- Card authentication credentials.
+
+4. UNAUTHORIZED TRANSACTION
+
+If a customer notices an unauthorized transaction:
+1. Immediately contact the bank using a verified official channel.
+2. Block the affected card or payment instrument if appropriate.
+3. Report the transaction without delay.
+4. Preserve transaction references and relevant evidence.
+5. Obtain a complaint or acknowledgement number.
+6. Follow the bank's investigation process.
+
+5. REPORTING CYBER FINANCIAL FRAUD IN INDIA
+
+Customers in India can report financial cyber fraud through the official National Cyber Crime Reporting Portal:
+
+https://cybercrime.gov.in/
+
+The national cyber financial fraud helpline is 1930.
+
+Customers should report suspected financial cyber fraud as quickly as possible.
+
+6. AI ASSISTANT SAFETY RULES
+
+The AI assistant must:
+- Never request a customer's PIN or OTP.
+- Never request passwords or CVV.
+- Never ask customers to upload unmasked card details.
+- Never claim that a transaction has been blocked unless an authorized banking system confirms it.
+- Direct customers to verified official banking channels.
+- Treat urgent suspected fraud as a priority.

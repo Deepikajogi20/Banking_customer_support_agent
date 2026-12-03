@@ -1,0 +1,74 @@
+
+DOCUMENT: SMARTBANK DEBIT AND CREDIT CARD SERVICES
+CATEGORY: Card Services
+BANK: SmartBank (Fictional Sample Bank)
+
+1. DEBIT CARD
+
+A debit card allows customers to make purchases and withdraw money using funds available in their linked bank account.
+
+Common debit card services:
+- ATM cash withdrawal.
+- Online shopping.
+- Point-of-sale payments.
+- Contactless transactions, where enabled.
+- Balance inquiry.
+
+2. DEBIT CARD BLOCKING
+
+If a debit card is lost, stolen, or suspected to be compromised, customers should immediately block it through an official bank channel.
+
+Possible blocking channels:
+- Official mobile banking application.
+- Official internet banking portal.
+- Verified bank customer support number.
+- Authorized bank branch.
+
+Customers should report suspicious transactions immediately.
+
+3. CARD PIN RESET
+
+Customers can reset or generate their card PIN through supported official bank channels.
+
+The process may require card verification and additional authentication.
+
+Customers must never share their PIN or OTP with another person.
+
+4. CREDIT CARD
+
+A credit card allows eligible customers to borrow money up to an approved credit limit for purchases and other permitted transactions.
+
+Important credit card terms:
+- Credit limit: Maximum permitted borrowing limit.
+- Billing cycle: Period during which transactions are recorded.
+- Statement balance: Total amount shown on the monthly statement.
+- Minimum amount due: Minimum payment specified in the statement.
+- Payment due date: Last date for making the required payment.
+
+5. CREDIT CARD BILL PAYMENT
+
+Customers can pay credit card bills through supported official payment channels.
+
+Customers should verify the payment amount and payment status after completing a transaction.
+
+6. CARD TRANSACTION DECLINED
+
+A card transaction may fail due to:
+- Insufficient available balance or credit limit.
+- Incorrect PIN.
+- Expired card.
+- Card usage restrictions.
+- Bank security checks.
+- Network or technical issues.
+
+Customers should check the transaction status and contact official support if the problem continues.
+
+7. UNAUTHORIZED CARD TRANSACTIONS
+
+If a customer notices an unknown card transaction:
+- Immediately block or temporarily disable the card through an official channel.
+- Report the transaction to the bank.
+- Record the transaction reference number.
+- Follow the bank's dispute and investigation process.
+
+Never share card numbers, CVV, PIN, or OTP in a chatbot conversation.

@@ -1,0 +1,65 @@
+
+DOCUMENT: SMARTBANK DIGITAL BANKING SERVICES
+CATEGORY: Digital Banking
+BANK: SmartBank (Fictional Sample Bank)
+
+1. MOBILE BANKING
+
+Mobile banking allows customers to access supported banking services through an official mobile application.
+
+Common services:
+- Account balance inquiry.
+- Fund transfers.
+- Transaction history.
+- Account statements.
+- Bill payments.
+- Card management.
+
+2. INTERNET BANKING
+
+Internet banking allows customers to perform supported banking activities through the bank's official website.
+
+Customers should access the website by entering the verified official bank address directly.
+
+Avoid opening banking links received through suspicious messages.
+
+3. PASSWORD RESET
+
+Customers who forget their internet banking password should:
+1. Open the verified official banking website.
+2. Select the password reset or forgot password option.
+3. Complete the bank's prescribed identity verification.
+4. Follow the official password reset instructions.
+5. Create a strong new password.
+
+Never share an OTP or password with anyone.
+
+4. UPI PAYMENTS
+
+Unified Payments Interface (UPI) enables eligible customers to make supported instant bank-to-bank payments.
+
+Customers should:
+- Verify the recipient before making a payment.
+- Check the payment amount.
+- Use their UPI PIN only inside their authorized payment application.
+- Never disclose their UPI PIN.
+
+A UPI PIN is generally used to authorize payments, not to receive money.
+
+5. FAILED DIGITAL TRANSACTIONS
+
+If a digital payment fails:
+- Check the transaction status.
+- Check whether the amount was debited.
+- Save the transaction reference number.
+- Raise a complaint through the official bank or payment application channel.
+
+6. DIGITAL BANKING SECURITY
+
+Customers should:
+- Use strong passwords.
+- Enable device security.
+- Avoid public Wi-Fi for sensitive banking activities.
+- Never install unknown remote-access applications at another person's request.
+- Avoid suspicious links and attachments.
+- Report suspicious activity immediately.

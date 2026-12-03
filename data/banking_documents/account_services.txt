@@ -1,0 +1,64 @@
+
+DOCUMENT: SMARTBANK ACCOUNT SERVICES
+CATEGORY: Account Services
+BANK: SmartBank (Fictional Sample Bank)
+
+1. SAVINGS ACCOUNT
+
+A savings account allows customers to deposit money and earn interest according to the bank's applicable interest rate.
+
+Customers can use savings accounts for:
+- Depositing and withdrawing money.
+- Receiving salaries and payments.
+- Transferring money.
+- Using debit cards.
+- Accessing internet and mobile banking.
+
+2. ACCOUNT OPENING PROCEDURE
+
+Customers can request a savings account through an authorized bank branch or an official digital onboarding facility, if available.
+
+General account opening steps:
+1. Select the appropriate account type.
+2. Complete the account application.
+3. Submit the required identity and address documents.
+4. Complete applicable KYC verification.
+5. Complete any required in-person or digital verification.
+6. Receive account confirmation after approval.
+
+3. REQUIRED DOCUMENTS
+
+Depending on the account type and applicable regulations, customers may need:
+- PAN card or Form 60, as applicable.
+- Aadhaar or another officially accepted identity document.
+- Address proof, where required.
+- Recent photograph, if required.
+- Additional documents requested by the bank.
+
+4. MINIMUM BALANCE
+
+Minimum balance requirements depend on the account variant and applicable bank policy.
+
+Customers should check the latest official account schedule of charges before opening an account.
+
+Do not assume that all savings accounts require the same minimum balance.
+
+5. ACCOUNT STATEMENT
+
+Customers can request account statements through:
+- Official mobile banking application.
+- Official internet banking portal.
+- Authorized bank branch.
+- Other official statement request channels.
+
+6. ACCOUNT CLOSURE
+
+Customers wishing to close an account should contact an authorized bank branch or use the official account closure procedure, where available.
+
+The bank may require identity verification, an account closure form, and settlement of outstanding obligations.
+
+7. CUSTOMER SAFETY
+
+Customers should never share their ATM PIN, UPI PIN, internet banking password, CVV, or OTP with anyone.
+
+SmartBank support staff will never ask customers to disclose these confidential credentials.
