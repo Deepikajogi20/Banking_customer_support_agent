@@ -10,7 +10,7 @@ from rag_pipeline import BankingRAGPipeline
 # PAGE CONFIGURATION
 # ==========================================================
 st.set_page_config(
-    page_title="SmartBank AI | Intelligent Banking Support",
+    page_title="SmartBank AI | Banking Support",
     page_icon="🏦",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -18,549 +18,367 @@ st.set_page_config(
 
 
 # ==========================================================
-# PREMIUM HYBRID DESIGN SYSTEM
-# Dark navy sidebar + light workspace + blue/teal accents
+# CUSTOM FINTECH UI
 # ==========================================================
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
-
     :root {
-        --navy: #101f36;
-        --navy-2: #172d4b;
-        --blue: #3478f6;
-        --blue-soft: #eaf1ff;
-        --teal: #16a6a1;
-        --ink: #17263d;
-        --muted: #718096;
-        --line: #e4eaf2;
-        --canvas: #f4f7fb;
-        --white: #ffffff;
-        --green: #15966a;
-        --amber: #d58b1f;
-    }
-
-    html, body, [class*="css"] {
-        font-family: 'DM Sans', sans-serif;
+        --navy: #10233f;
+        --navy-2: #17395f;
+        --blue: #2866a5;
+        --ink: #172b4d;
+        --muted: #64748b;
+        --surface: #ffffff;
+        --page: #edf2f8;
+        --line: #d8e1ec;
     }
 
     .stApp,
     [data-testid="stAppViewContainer"],
     [data-testid="stMain"] {
-        background: var(--canvas) !important;
+        background: var(--page) !important;
         color: var(--ink);
     }
 
     [data-testid="stHeader"] {
-        background: rgba(244, 247, 251, 0.92);
+        background: rgba(237, 242, 248, 0.92);
     }
 
     [data-testid="stMain"] > div {
-        padding-top: 1.15rem;
-        padding-bottom: 5rem;
+        padding-top: 1.4rem;
+        padding-bottom: 8rem;
     }
 
-    /* Sidebar */
     [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #101f36 0%, #142b49 100%);
-        border-right: 1px solid #203b5c;
+        background: linear-gradient(180deg, #0d2039 0%, #142f50 100%);
+        border-right: 1px solid #294664;
     }
 
     [data-testid="stSidebar"] > div:first-child {
-        padding: 1.5rem 1rem 1.2rem 1rem;
+        padding-top: 1.6rem;
     }
 
-    [data-testid="stSidebar"] p,
+     [data-testid="stSidebar"] p,
     [data-testid="stSidebar"] label,
     [data-testid="stSidebar"] h1,
     [data-testid="stSidebar"] h2,
     [data-testid="stSidebar"] h3,
     [data-testid="stSidebar"] span {
-        color: #eaf1fb;
+        color: #f4f7fb;
     }
 
     [data-testid="stSidebar"] [data-baseweb="select"] * {
-        color: #17263d !important;
+        color: #172b4d !important;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stAlert"] {
+        border-radius: 12px;
+        border: 1px solid #b9e3ca;
+        background: #eaf8ef;
     }
 
     [data-testid="stSidebar"] [data-testid="stAlert"] * {
-        color: #176346 !important;
+        color: #17663b !important;
     }
 
-    .brand-wrap {
+    .brand-mark {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 5px 4px 20px 4px;
-    }
-
-    .brand-icon {
-        width: 44px;
-        height: 44px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 14px;
-        background: linear-gradient(145deg, #4388ff, #1b58c8);
-        box-shadow: 0 8px 20px rgba(42, 111, 236, .28);
-        color: white;
-        font-size: 1.35rem;
-    }
-
-    .brand-name {
+        gap: 10px;
         color: #ffffff;
-        font-family: 'Manrope', sans-serif;
-        font-size: 1.08rem;
+        font-size: 1.25rem;
         font-weight: 800;
-        letter-spacing: -.3px;
-        line-height: 1.2;
+        letter-spacing: -0.3px;
+        margin: 0 0 3px 0;
     }
 
-    .brand-caption {
-        color: #9eb2cc !important;
-        font-size: .72rem;
-        margin-top: 3px;
+    .brand-subtitle {
+        color: #b8c9dc !important;
+        font-size: 0.83rem;
+        margin: 0 0 1.4rem 0;
     }
 
-    .sidebar-label {
-        color: #829bb9 !important;
-        font-size: .67rem;
+    .sidebar-caption {
+        color: #a9bdd2 !important;
+        font-size: 0.75rem;
+        line-height: 1.5;
+    }
+
+    .page-eyebrow {
+        color: #3975b4;
+        font-size: 0.76rem;
         font-weight: 800;
-        letter-spacing: 1.5px;
-        margin: 18px 0 8px 5px;
+        letter-spacing: 1.6px;
         text-transform: uppercase;
-    }
-
-    [data-testid="stSidebar"] [role="radiogroup"] {
-        gap: 5px;
-    }
-
-    [data-testid="stSidebar"] [role="radiogroup"] label {
-        background: transparent;
-        border: 1px solid transparent;
-        border-radius: 11px;
-        padding: 10px 12px;
-        transition: all .18s ease;
-    }
-
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-        background: #1c385a;
-        border-color: #2b4c70;
-    }
-
-    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-        background: linear-gradient(100deg, #245db3, #214b83);
-        border-color: #3f78c5;
-    }
-
-    [data-testid="stSidebar"] [role="radiogroup"] label p {
-        color: #f3f7fc !important;
-        font-weight: 600;
-        font-size: .88rem;
-    }
-
-    [data-testid="stSidebar"] hr {
-        border-color: #29425f;
-        margin: 1.1rem 0;
-    }
-
-    [data-testid="stSidebar"] div.stButton > button {
-        background: #1b3859 !important;
-        border: 1px solid #345574 !important;
-        border-radius: 10px !important;
-        color: #f5f8fc !important;
-        min-height: 42px;
-        text-align: center;
-    }
-
-    [data-testid="stSidebar"] div.stButton > button:hover {
-        background: #25496f !important;
-        border-color: #5b8cc4 !important;
-    }
-
-    /* Main workspace typography */
-    .topline {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin: 0 0 1.1rem 0;
-    }
-
-    .breadcrumb {
-        color: #8492a6;
-        font-size: .78rem;
-        font-weight: 600;
-        letter-spacing: .2px;
-    }
-
-    .live-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        background: #e8f7f1;
-        border: 1px solid #c8eadb;
-        color: #14734f;
-        border-radius: 999px;
-        padding: 6px 11px;
-        font-size: .72rem;
-        font-weight: 800;
-        white-space: nowrap;
-    }
-
-    .live-dot {
-        width: 7px;
-        height: 7px;
-        background: #18a875;
-        border-radius: 50%;
-        box-shadow: 0 0 0 4px rgba(24,168,117,.12);
-    }
-
-    .eyebrow {
-        color: #3478c9;
-        font-size: .69rem;
-        font-weight: 800;
-        letter-spacing: 1.7px;
-        text-transform: uppercase;
-        margin-bottom: 7px;
+        margin-bottom: 0.25rem;
     }
 
     .page-title {
-        color: #14243b;
-        font-family: 'Manrope', sans-serif;
-        font-size: clamp(1.65rem, 3vw, 2.25rem);
-        font-weight: 800;
-        letter-spacing: -1px;
+        color: #10233f;
+        font-size: clamp(1.7rem, 3vw, 2.25rem);
+        font-weight: 850;
+        letter-spacing: -0.9px;
         line-height: 1.15;
         margin: 0;
     }
 
     .page-subtitle {
-        color: #748196;
-        font-size: .91rem;
-        line-height: 1.6;
-        margin: 8px 0 1.2rem 0;
-        max-width: 850px;
+        color: #64748b;
+        font-size: 0.98rem;
+        margin-top: 0.55rem;
+        margin-bottom: 1.25rem;
     }
 
-    /* Hero */
-    .hero {
+    .hero-panel {
         position: relative;
         overflow: hidden;
-        background: linear-gradient(112deg, #142943 0%, #1b4168 58%, #24658a 100%);
-        border: 1px solid rgba(255,255,255,.10);
-        border-radius: 20px;
-        padding: 27px 30px;
-        margin: .65rem 0 1.2rem 0;
-        box-shadow: 0 13px 30px rgba(24, 54, 87, .13);
+        background: linear-gradient(115deg, #10233f 0%, #17395f 58%, #285783 100%);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 22px;
+        padding: 30px 32px;
+        color: #ffffff;
+        margin: 1.1rem 0 1.25rem 0;
+        box-shadow: 0 14px 34px rgba(16,35,63,0.16);
     }
 
-    .hero:after {
+    .hero-panel:after {
         content: "";
         position: absolute;
-        width: 260px;
-        height: 260px;
-        right: -72px;
-        top: -125px;
-        border: 1px solid rgba(255,255,255,.12);
+        width: 230px;
+        height: 230px;
         border-radius: 50%;
-        box-shadow: 0 0 0 28px rgba(255,255,255,.035),
-                    0 0 0 58px rgba(255,255,255,.025);
+        right: -65px;
+        top: -105px;
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.09);
     }
 
     .hero-kicker {
-        color: #a9d5ff;
-        font-size: .68rem;
+        color: #b9d8f5;
+        font-size: 0.75rem;
         font-weight: 800;
-        letter-spacing: 1.8px;
+        letter-spacing: 1.7px;
         text-transform: uppercase;
         margin-bottom: 9px;
     }
 
-    .hero h2 {
+    .hero-panel h2 {
         color: #ffffff !important;
-        font-family: 'Manrope', sans-serif;
-        font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+        font-size: clamp(1.45rem, 2.6vw, 2rem);
         font-weight: 800;
-        letter-spacing: -.6px;
-        margin: 0 0 8px 0;
+        letter-spacing: -0.6px;
+        margin: 0 0 9px 0;
     }
 
-    .hero p {
-        color: #d3e2f2 !important;
-        font-size: .88rem;
+    .hero-panel p {
+        color: #dce9f7 !important;
+        font-size: 0.95rem;
         line-height: 1.65;
+        max-width: 780px;
         margin: 0;
-        max-width: 760px;
     }
 
-    .hero-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 17px;
-    }
-
-    .hero-tag {
-        background: rgba(255,255,255,.10);
-        border: 1px solid rgba(255,255,255,.17);
-        color: #e7f2ff;
+    .hero-pill {
+        display: inline-block;
+        margin-top: 18px;
+        border: 1px solid rgba(210,232,255,0.3);
+        background: rgba(255,255,255,0.09);
+        color: #e8f3ff;
         border-radius: 999px;
-        padding: 6px 10px;
-        font-size: .68rem;
-        font-weight: 700;
+        padding: 6px 12px;
+        font-size: 0.76rem;
+        font-weight: 650;
     }
 
-    /* Metric cards */
     .metric-card {
         background: #ffffff;
-        border: 1px solid #e4eaf2;
-        border-radius: 15px;
-        padding: 17px 18px;
-        min-height: 126px;
-        box-shadow: 0 5px 18px rgba(22, 42, 68, .045);
+        border: 1px solid #d7e1ed;
+        border-radius: 17px;
+        padding: 19px 20px 17px 20px;
+        min-height: 142px;
+        box-shadow: 0 6px 18px rgba(16,35,63,0.055);
     }
 
-    .metric-head {
+    .metric-top {
         display: flex;
-        align-items: center;
         justify-content: space-between;
+        align-items: center;
         margin-bottom: 13px;
     }
 
     .metric-icon {
-        display: flex;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 35px;
-        height: 35px;
-        border-radius: 11px;
-        background: #edf3ff;
-        font-size: 1.08rem;
+        width: 39px;
+        height: 39px;
+        border-radius: 12px;
+        background: #edf4fc;
+        font-size: 1.2rem;
     }
 
     .metric-label {
-        color: #7b899c;
-        font-size: .72rem;
+        color: #64748b;
+        font-size: 0.78rem;
         font-weight: 700;
     }
 
     .metric-value {
-        color: #162943;
-        font-family: 'Manrope', sans-serif;
-        font-size: 1.85rem;
-        font-weight: 800;
-        letter-spacing: -.8px;
+        color: #10233f;
+        font-size: 2rem;
         line-height: 1;
+        font-weight: 850;
+        letter-spacing: -0.8px;
     }
 
     .metric-note {
-        color: #9aa5b4;
-        font-size: .68rem;
-        margin-top: 7px;
+        color: #8291a5;
+        font-size: 0.72rem;
+        margin-top: 8px;
     }
 
-    /* Sections and panels */
-    .section-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin: 1.45rem 0 .65rem 0;
-    }
-
-    .section-title {
-        color: #172b45;
-        font-family: 'Manrope', sans-serif;
-        font-size: 1.02rem;
+    .section-heading {
+        color: #10233f;
+        font-size: 1.22rem;
         font-weight: 800;
-        letter-spacing: -.25px;
+        letter-spacing: -0.25px;
+        margin: 1.45rem 0 0.25rem 0;
     }
 
-    .section-caption {
-        color: #8a97a8;
-        font-size: .72rem;
+    .section-help {
+        color: #64748b;
+        font-size: 0.88rem;
+        margin: 0 0 0.85rem 0;
     }
 
-    .surface-card {
-        background: #ffffff;
-        border: 1px solid #e3eaf2;
-        border-radius: 15px;
-        padding: 18px 19px;
-        box-shadow: 0 5px 18px rgba(22, 42, 68, .035);
-    }
-
-    .surface-title {
-        color: #1b304b;
-        font-weight: 800;
-        font-size: .91rem;
-        margin-bottom: 5px;
-    }
-
-    .surface-text {
-        color: #7a8799;
-        font-size: .79rem;
-        line-height: 1.6;
-    }
-
-    .mini-label {
-        color: #8a97a8;
-        font-size: .66rem;
-        font-weight: 800;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-    }
-
-    .info-strip {
-        background: #edf5ff;
-        border: 1px solid #d7e7fb;
-        border-left: 4px solid #4c8fe8;
-        border-radius: 11px;
-        color: #355777;
-        padding: 13px 15px;
-        font-size: .8rem;
-        line-height: 1.55;
-        margin: .8rem 0 1rem 0;
-    }
-
-    .security-strip {
-        background: #fff7e8;
-        border: 1px solid #f1dfb9;
-        border-left: 4px solid #e2a63a;
-        border-radius: 11px;
-        color: #76551e;
-        padding: 14px 16px;
-        font-size: .8rem;
-        line-height: 1.6;
-        margin: .8rem 0 1.1rem 0;
-    }
-
-    .feature-card {
-        background: #ffffff;
-        border: 1px solid #e3eaf2;
-        border-radius: 14px;
-        padding: 17px;
-        min-height: 135px;
-        box-shadow: 0 5px 16px rgba(22, 42, 68, .035);
-    }
-
-    .feature-icon {
-        font-size: 1.25rem;
-        margin-bottom: 10px;
-    }
-
-    .feature-title {
-        color: #1b304b;
-        font-size: .88rem;
-        font-weight: 800;
-        margin-bottom: 6px;
-    }
-
-    .feature-text {
-        color: #7b899b;
-        font-size: .76rem;
-        line-height: 1.55;
-    }
-
-    /* Streamlit controls */
     div.stButton > button {
-        border-radius: 11px !important;
-        border: 1px solid #dce5ef !important;
-        background: #ffffff !important;
-        color: #23405f !important;
-        font-size: .82rem !important;
-        font-weight: 700 !important;
-        min-height: 45px;
-        box-shadow: 0 3px 10px rgba(22,42,68,.025);
-        transition: all .16s ease;
+        border-radius: 12px;
+        min-height: 48px;
+        border: 1px solid #d4deea;
+        background: #ffffff;
+        color: #183653;
+        font-weight: 650;
+        text-align: left;
+        box-shadow: 0 3px 10px rgba(16,35,63,0.035);
+        transition: all 0.18s ease;
     }
 
     div.stButton > button:hover {
-        border-color: #8bb3e8 !important;
-        background: #f5f9ff !important;
-        color: #205da5 !important;
+        border-color: #6c9dcc;
+        color: #174f82;
+        background: #f7fbff;
         transform: translateY(-1px);
     }
 
-    div.stButton > button[kind="primary"] {
-        background: linear-gradient(100deg, #3478f6, #2765d3) !important;
-        border: 1px solid #3478f6 !important;
+    [data-testid="stSidebar"] div.stButton > button {
+        background: #1b3b5d !important;
+        color: #ffffff !important;
+        border: 1px solid #355777 !important;
+        text-align: center;
+    }
+
+    [data-testid="stSidebar"] div.stButton > button p {
         color: #ffffff !important;
     }
 
     [data-testid="stChatMessage"] {
         background: #ffffff;
-        border: 1px solid #e3eaf2;
-        border-radius: 15px;
-        padding: 14px 16px;
-        box-shadow: 0 4px 13px rgba(22,42,68,.035);
-        margin-bottom: 11px;
+        border: 1px solid #dce5ef;
+        border-radius: 16px;
+        padding: 15px 17px;
+        box-shadow: 0 4px 13px rgba(16,35,63,0.035);
+        margin-bottom: 12px;
     }
 
     [data-testid="stChatInput"] {
         background: #ffffff;
-        border: 1px solid #d6e1ed;
-        border-radius: 15px;
-        box-shadow: 0 8px 24px rgba(22,42,68,.09);
+        border: 1px solid #cbd8e6;
+        border-radius: 16px;
+        box-shadow: 0 8px 26px rgba(16,35,63,0.12);
     }
 
     [data-testid="stChatInput"] textarea {
-        color: #172b45 !important;
+        color: #172b4d !important;
     }
 
     [data-testid="stExpander"] {
         background: #ffffff;
-        border: 1px solid #e1e8f0;
-        border-radius: 12px;
-        overflow: hidden;
+        border: 1px solid #d9e3ee;
+        border-radius: 13px;
+    }
+
+    .empty-chat {
+        background: linear-gradient(135deg, #ffffff, #f5f9fd);
+        border: 1px dashed #bdcddd;
+        border-radius: 17px;
+        padding: 22px;
+        margin: 1rem 0;
+        text-align: center;
+    }
+
+    .empty-chat-title {
+        color: #17395f;
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .empty-chat-text {
+        color: #718096;
+        font-size: 0.86rem;
+    }
+
+    .security-callout {
+        background: #fff8e9;
+        border: 1px solid #f1d69b;
+        border-left: 5px solid #e4a72d;
+        border-radius: 13px;
+        color: #765317;
+        padding: 17px 19px;
+        line-height: 1.6;
+        margin: 1rem 0;
+    }
+
+    .feature-card {
+        background: #ffffff;
+        border: 1px solid #d9e3ee;
+        border-radius: 16px;
+        padding: 19px;
+        min-height: 145px;
+        box-shadow: 0 5px 15px rgba(16,35,63,0.04);
+    }
+
+    .feature-title {
+        color: #17395f;
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .feature-text {
+        color: #64748b;
+        font-size: 0.85rem;
+        line-height: 1.55;
+    }
+
+    .footer-text {
+        color: #8796a9;
+        text-align: center;
+        font-size: 0.75rem;
+        padding: 22px 0 8px 0;
     }
 
     [data-testid="stForm"] {
         background: #ffffff;
-        border: 1px solid #e1e8f0;
-        border-radius: 15px;
-        padding: 18px 20px;
-    }
-
-    [data-testid="stTextInput"] input,
-    [data-testid="stTextArea"] textarea,
-    [data-testid="stSelectbox"] div[data-baseweb="select"] {
-        border-radius: 10px;
-    }
-
-    .empty-state {
-        background: linear-gradient(135deg, #ffffff, #f4f8fe);
-        border: 1px dashed #cbd9e8;
-        border-radius: 15px;
-        padding: 22px;
-        text-align: center;
-        margin: .7rem 0 1rem 0;
-    }
-
-    .empty-state-title {
-        color: #244768;
-        font-weight: 800;
-        font-size: .95rem;
-        margin-bottom: 5px;
-    }
-
-    .empty-state-text {
-        color: #8795a7;
-        font-size: .77rem;
-    }
-
-    .footer {
-        color: #a0aaba;
-        text-align: center;
-        font-size: .68rem;
-        padding: 25px 0 8px 0;
+        border: 1px solid #d9e3ee;
+        border-radius: 16px;
+        padding: 20px;
     }
 
     @media (max-width: 768px) {
-        .hero { padding: 22px; }
-        .metric-card { min-height: 112px; }
-        .topline { align-items: flex-start; }
+        .hero-panel { padding: 23px; }
+        .metric-card { min-height: 125px; }
     }
     </style>
     """,
@@ -571,20 +389,21 @@ st.markdown(
 # ==========================================================
 # SESSION STATE
 # ==========================================================
-DEFAULTS = {
-    "messages": [],
-    "pending_question": "",
-    "complaints": [],
-    "bot": None,
-}
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
-for key, value in DEFAULTS.items():
-    if key not in st.session_state:
-        st.session_state[key] = value
+if "pending_question" not in st.session_state:
+    st.session_state.pending_question = ""
+
+if "complaints" not in st.session_state:
+    st.session_state.complaints = []
+
+if "bot" not in st.session_state:
+    st.session_state.bot = None
 
 
 # ==========================================================
-# RAG INITIALIZATION
+# LOAD RAG PIPELINE
 # ==========================================================
 @st.cache_resource(show_spinner=False)
 def load_banking_bot():
@@ -593,7 +412,7 @@ def load_banking_bot():
 
 try:
     if st.session_state.bot is None:
-        with st.spinner("Preparing SmartBank AI knowledge engine..."):
+        with st.spinner("Initializing SmartBank AI knowledge engine..."):
             st.session_state.bot = load_banking_bot()
 
     bot = st.session_state.bot
@@ -606,12 +425,87 @@ except Exception as error:
 
 
 # ==========================================================
-# HELPERS
+# SIDEBAR NAVIGATION
+# ==========================================================
+with st.sidebar:
+    st.markdown(
+        '<div class="brand-mark">🏦 SmartBank AI</div>'
+        '<p class="brand-subtitle">Intelligent Banking Support</p>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("---")
+    st.markdown("### WORKSPACE")
+
+    selected_page = st.radio(
+        "Select a section",
+        [
+            "💬 AI Chat Support",
+            "🛡️ Fraud & Security",
+            "📝 Complaint Registration",
+            "ℹ️ About Project",
+        ],
+        label_visibility="collapsed",
+    )
+
+    st.markdown("---")
+    st.markdown("### RESPONSE LANGUAGE")
+
+    language = st.selectbox(
+        "Choose your preferred language",
+        ["English", "Telugu"],
+        label_visibility="collapsed",
+    )
+
+    st.markdown("---")
+    if bot_status:
+        st.success("● AI Assistant: Online")
+    else:
+        st.error("● AI Assistant: Offline")
+
+    st.markdown(
+        '<p class="sidebar-caption">Powered by Retrieval-Augmented Generation '
+        '(RAG) + Groq LLM</p>',
+        unsafe_allow_html=True,
+    )
+
+    if st.button("🗑️ Clear conversation", use_container_width=True):
+        st.session_state.messages = []
+        st.session_state.pending_question = ""
+        st.rerun()
+
+    st.markdown("---")
+    st.markdown(
+        '<p class="sidebar-caption">Academic demonstration using fictional '
+        'SmartBank documents. Do not enter confidential banking information.</p>',
+        unsafe_allow_html=True,
+    )
+
+
+# ==========================================================
+# ERROR STATE
+# ==========================================================
+if not bot_status:
+    st.markdown(
+        '<div class="page-eyebrow">SMARTBANK AI WORKSPACE</div>'
+        '<h1 class="page-title">Banking Customer Support</h1>',
+        unsafe_allow_html=True,
+    )
+    st.error(
+        "The AI assistant could not be initialized. Check your API key, "
+        "installed dependencies, and the terminal error."
+    )
+    st.code(initialization_error)
+    st.stop()
+
+
+# ==========================================================
+# HELPER: PAGE HEADER
 # ==========================================================
 def page_header(eyebrow, title, subtitle):
     st.markdown(
         f"""
-        <div class="eyebrow">{eyebrow}</div>
+        <div class="page-eyebrow">{eyebrow}</div>
         <h1 class="page-title">{title}</h1>
         <p class="page-subtitle">{subtitle}</p>
         """,
@@ -619,210 +513,87 @@ def page_header(eyebrow, title, subtitle):
     )
 
 
-def section_heading(title, caption=""):
-    caption_html = f'<span class="section-caption">{caption}</span>' if caption else ""
-    st.markdown(
-        f"""
-        <div class="section-row">
-            <div class="section-title">{title}</div>
-            {caption_html}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
-def metric_card(icon, label, value, note):
-    st.markdown(
-        f"""
-        <div class="metric-card">
-            <div class="metric-head">
-                <span class="metric-label">{label}</span>
-                <span class="metric-icon">{icon}</span>
-            </div>
-            <div class="metric-value">{value}</div>
-            <div class="metric-note">{note}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
+# ==========================================================
+# HELPER: CREDENTIAL-SHARING SAFETY CHECK
+# ==========================================================
 def contains_possible_secret(text):
-    """Block likely credential values before sending or storing user text."""
+    """Detect likely credential values, not ordinary questions about passwords."""
     patterns = [
         r"\b(?:otp|one[- ]time password)\s*(?:is|:|=)?\s*\d{4,8}\b",
         r"\b(?:upi pin|atm pin|pin)\s*(?:is|:|=)?\s*\d{4,6}\b",
         r"\b(?:cvv|cvc)\s*(?:is|:|=)?\s*\d{3,4}\b",
-        r"\bpassword\s*(?:is|:|=)\s*\S+",
+        r"\b(?:password)\s*(?:is|:|=)\s*\S+",
         r"\b(?:\d[ -]*?){13,19}\b",
     ]
     return any(re.search(pattern, text, flags=re.IGNORECASE) for pattern in patterns)
 
 
-def render_footer():
-    st.markdown(
-        '<div class="footer">SMARTBANK AI &nbsp;•&nbsp; Academic Project Demonstration &nbsp;•&nbsp; Generative AI + RAG</div>',
-        unsafe_allow_html=True,
-    )
-
-
-def render_sources(sources):
-    if sources:
-        with st.expander("📚 View knowledge sources used"):
-            for source in sources:
-                st.markdown(f"- `{source}`")
-
-
-def render_topline(section_name, online=True):
-    status = (
-        '<span class="live-pill"><span class="live-dot"></span> AI ENGINE ONLINE</span>'
-        if online
-        else '<span class="live-pill" style="background:#fff0ee;color:#a33d35;">AI ENGINE OFFLINE</span>'
-    )
-    st.markdown(
-        f"""
-        <div class="topline">
-            <div class="breadcrumb">SMARTBANK AI&nbsp;&nbsp; / &nbsp;&nbsp;{section_name}</div>
-            {status}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
 # ==========================================================
-# SIDEBAR NAVIGATION
+# AI CHAT SUPPORT DASHBOARD
 # ==========================================================
-with st.sidebar:
-    st.markdown(
-        """
-        <div class="brand-wrap">
-            <div class="brand-icon">🏦</div>
-            <div>
-                <div class="brand-name">SmartBank AI</div>
-                <div class="brand-caption">Intelligent Banking Support</div>
-            </div>
-        </div>
-        <div class="sidebar-label">Workspace</div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    selected_page = st.radio(
-        "Navigate",
-        [
-            "💬  AI Chat Support",
-            "🛡️  Fraud & Security",
-            "📝  Complaint Registration",
-            "ℹ️  About Project",
-        ],
-        label_visibility="collapsed",
-    )
-
-    st.markdown('<div class="sidebar-label">Preferences</div>', unsafe_allow_html=True)
-    language = st.selectbox(
-        "Response language",
-        ["English", "Telugu"],
-        label_visibility="collapsed",
-    )
-
-    st.markdown("---")
-    if bot_status:
-        st.success("AI knowledge engine ready")
-    else:
-        st.error("AI knowledge engine unavailable")
-
-    st.markdown(
-        """
-        <div style="color:#9db1ca;font-size:.72rem;line-height:1.55;padding:5px 3px;">
-            Responses are generated from the project's sample banking documents.
-            Never enter confidential banking details.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    if st.button("↻  Clear conversation", use_container_width=True):
-        st.session_state.messages = []
-        st.session_state.pending_question = ""
-        st.rerun()
-
-    st.markdown("---")
-    st.markdown(
-        '<div style="color:#829bb9;font-size:.68rem;padding:0 3px;">DEMO ENVIRONMENT<br>Fictional SmartBank • No real account access</div>',
-        unsafe_allow_html=True,
-    )
-
-
-# ==========================================================
-# GLOBAL ERROR STATE
-# ==========================================================
-if not bot_status:
-    render_topline("SYSTEM STATUS", online=False)
-    page_header(
-        "SMARTBANK AI WORKSPACE",
-        "Banking Customer Support",
-        "The interface loaded, but the RAG knowledge engine could not be initialized.",
-    )
-    st.error(
-        "Check your Groq API key, dependencies, document folder, and the error below."
-    )
-    st.code(initialization_error)
-    st.stop()
-
-
-# ==========================================================
-# PAGE 1 — AI CHAT SUPPORT
-# ==========================================================
-if selected_page == "💬  AI Chat Support":
-    render_topline("CUSTOMER EXPERIENCE")
+if selected_page == "💬 AI Chat Support":
     page_header(
         "SMARTBANK AI / CUSTOMER EXPERIENCE",
-        "Banking Support Workspace",
-        "A document-grounded assistant for everyday banking questions, service guidance and digital safety.",
+        "Banking Customer Support",
+        "A document-grounded assistant for everyday banking questions and security guidance.",
     )
 
-    try:
-        unique_documents = len({chunk.get("source", "Unknown") for chunk in bot.chunks})
-        total_chunks = len(bot.chunks)
-    except Exception:
-        unique_documents = 0
-        total_chunks = 0
-
+    unique_documents = len({chunk["source"] for chunk in bot.chunks})
+    total_chunks = len(bot.chunks)
     total_messages = len(st.session_state.messages)
 
     st.markdown(
         """
-        <div class="hero">
+        <div class="hero-panel">
             <div class="hero-kicker">YOUR DIGITAL BANKING ASSISTANT</div>
-            <h2>Good to see you. How can we help today?</h2>
+            <h2>Welcome to SmartBank AI 👋</h2>
             <p>
-                Ask about accounts, cards, loans, transactions or digital banking.
-                SmartBank AI retrieves relevant passages from its knowledge base
-                before generating a response.
+                Get clear answers about accounts, cards, loans, transactions and
+                digital banking. SmartBank AI searches its knowledge documents
+                before preparing a response.
             </p>
-            <div class="hero-tags">
-                <span class="hero-tag">✦ Retrieval-Augmented Generation</span>
-                <span class="hero-tag">⌁ Semantic document search</span>
-                <span class="hero-tag">🔒 Security-first guidance</span>
-            </div>
+            <span class="hero-pill">● RAG knowledge engine ready</span>
+            <span class="hero-pill">🔒 Security-first guidance</span>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    metric_columns = st.columns(3, gap="medium")
+    metric_columns = st.columns(3)
     metrics = [
-        ("📚", "Knowledge documents", unique_documents, "Sample banking reference files"),
-        ("🧠", "Indexed text chunks", total_chunks, "Searchable semantic segments"),
-        ("💬", "Session messages", total_messages, "Current conversation"),
+        ("📚", "Knowledge documents", unique_documents, "Banking reference files loaded"),
+        ("🧠", "Indexed text chunks", total_chunks, "Searchable knowledge segments"),
+        ("💬", "Conversation messages", total_messages, "Messages in this session"),
     ]
-    for column, item in zip(metric_columns, metrics):
-        with column:
-            metric_card(*item)
 
-    section_heading("Quick assistance", "Select a question to get started")
+    for column, metric in zip(metric_columns, metrics):
+        icon, label, value, note = metric
+        with column:
+            st.markdown(
+                f"""
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-label">{label}</span>
+                        <span class="metric-icon">{icon}</span>
+                    </div>
+                    <div class="metric-value">{value}</div>
+                    <div class="metric-note">{note}</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+    st.markdown(
+        '<div class="section-heading">💬 Chat with SmartBank AI</div>'
+        '<p class="section-help">Choose a suggested question or type your own banking question below.</p>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        '<div class="section-heading" style="font-size:1rem;margin-top:1rem;">Frequently asked questions</div>',
+        unsafe_allow_html=True,
+    )
+
     quick_questions = [
         "What should I do if my debit card is lost?",
         "How can I reset my internet banking password?",
@@ -830,7 +601,7 @@ if selected_page == "💬  AI Chat Support":
         "How can I report a suspicious banking transaction?",
     ]
 
-    quick_columns = st.columns(2, gap="small")
+    quick_columns = st.columns(2)
     for index, question in enumerate(quick_questions):
         with quick_columns[index % 2]:
             if st.button(
@@ -841,19 +612,23 @@ if selected_page == "💬  AI Chat Support":
                 st.session_state.pending_question = question
                 st.rerun()
 
-    section_heading("AI conversation", "Answers are grounded in retrieved documents")
+    # Conversation history
     if not st.session_state.messages:
         st.markdown(
             """
-            <div class="empty-state">
-                <div style="font-size:1.7rem;margin-bottom:7px;">💬</div>
-                <div class="empty-state-title">Your conversation starts here</div>
-                <div class="empty-state-text">
-                    Ask a banking question or choose one of the quick prompts above.
-                    Retrieved source documents appear below assistant responses.
+            <div class="empty-chat">
+                <div class="empty-chat-title">Your conversation starts here</div>
+                <div class="empty-chat-text">
+                    Ask a question about the sample banking policies. Answers are
+                    generated using retrieved document context.
                 </div>
             </div>
             """,
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            '<div class="section-heading" style="font-size:1rem;">Conversation</div>',
             unsafe_allow_html=True,
         )
 
@@ -861,12 +636,18 @@ if selected_page == "💬  AI Chat Support":
         avatar = "🧑" if message["role"] == "user" else "🏦"
         with st.chat_message(message["role"], avatar=avatar):
             st.markdown(message["content"])
-            if message["role"] == "assistant":
-                render_sources(message.get("sources", []))
 
-    typed_question = st.chat_input(
-        "Ask SmartBank AI about a banking service..."
-    )
+            if message["role"] == "assistant":
+                sources = message.get("sources", [])
+                if sources:
+                    with st.expander("📚 Sources used for this answer"):
+                        for source in sources:
+                            st.markdown(f"- `{source}`")
+
+    # Streamlit anchors chat input at the bottom. Extra page padding above
+    # keeps the final FAQ/message content from being hidden behind it.
+    typed_question = st.chat_input("Ask SmartBank AI about a banking service...")
+
     question = typed_question or st.session_state.pending_question
 
     if question:
@@ -876,11 +657,12 @@ if selected_page == "💬  AI Chat Support":
             st.warning(
                 "For your safety, this message appears to contain a possible "
                 "banking credential or card number. It has not been sent to the "
-                "AI or added to the conversation. Remove the sensitive value "
-                "and ask your question again."
+                "AI or added to the conversation. Please remove the sensitive "
+                "value and ask your question again."
             )
         else:
             previous_history = st.session_state.messages[-12:].copy()
+
             st.session_state.messages.append(
                 {"role": "user", "content": question}
             )
@@ -890,7 +672,7 @@ if selected_page == "💬  AI Chat Support":
 
             with st.chat_message("assistant", avatar="🏦"):
                 with st.spinner(
-                    "Searching banking documents and preparing your answer..."
+                    "Searching the banking knowledge base and preparing your answer..."
                 ):
                     try:
                         result = bot.answer_question(
@@ -898,10 +680,16 @@ if selected_page == "💬  AI Chat Support":
                             chat_history=previous_history,
                             response_language=language,
                         )
+
                         answer = result["answer"]
                         sources = result.get("sources", [])
+
                         st.markdown(answer)
-                        render_sources(sources)
+
+                        if sources:
+                            with st.expander("📚 Sources used for this answer"):
+                                for source in sources:
+                                    st.markdown(f"- `{source}`")
 
                         st.session_state.messages.append(
                             {
@@ -917,78 +705,81 @@ if selected_page == "💬  AI Chat Support":
                         )
                         st.caption(str(error))
 
-    render_footer()
+    st.markdown(
+        '<p class="footer-text">SmartBank AI • Academic Project Demonstration • Generative AI + RAG</p>',
+        unsafe_allow_html=True,
+    )
 
 
 # ==========================================================
-# PAGE 2 — FRAUD & SECURITY
+# FRAUD & SECURITY CENTRE
 # ==========================================================
-elif selected_page == "🛡️  Fraud & Security":
-    render_topline("SECURITY INTELLIGENCE")
+elif selected_page == "🛡️ Fraud & Security":
     page_header(
         "PROTECT YOURSELF",
         "Fraud & Security Centre",
-        "Practical awareness guidance for safer digital banking and faster response to cyber financial fraud.",
+        "Practical awareness tips for safer digital and everyday banking.",
     )
 
     st.markdown(
         """
-        <div class="security-strip">
-            <b>⚠ Security first:</b> Never share your OTP, ATM PIN, UPI PIN, CVV,
-            password or complete card details with anyone — including callers
-            claiming to be bank employees.
+        <div class="security-callout">
+            <b>⚠️ Security reminder</b><br>
+            Never share your OTP, ATM PIN, UPI PIN, CVV, password or complete
+            card details with anyone, including people claiming to be bank employees.
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    section_heading("Common fraud scenarios", "Awareness and prevention")
     security_topics = {
-        "📱 UPI payment fraud": [
+        "📱 UPI fraud": [
             "Never enter your UPI PIN to receive money.",
             "Verify the receiver before approving a payment.",
             "Do not scan unknown QR codes to receive money.",
             "Do not approve unexpected collect requests.",
         ],
-        "🎣 Phishing and fake links": [
+        "🎣 Phishing messages": [
             "Avoid clicking suspicious banking links.",
             "Do not download unknown APK files.",
             "Check website addresses carefully.",
             "Use only verified banking applications.",
         ],
         "💳 Lost or stolen card": [
-            "Contact the bank through a verified official channel.",
+            "Contact the bank using a verified official channel.",
             "Request immediate card blocking.",
             "Ask about the replacement-card procedure.",
             "Monitor transactions for suspicious activity.",
         ],
         "📞 Fake customer support": [
             "Do not trust unverified customer-care numbers.",
-            "Never install remote-access apps at a stranger's request.",
+            "Never install remote-access applications at a stranger's request.",
             "Never disclose banking credentials over a call.",
             "Use contact details from the bank's official website.",
         ],
     }
 
-    topic_columns = st.columns(2, gap="medium")
+    topic_columns = st.columns(2)
     for index, (topic, tips) in enumerate(security_topics.items()):
         with topic_columns[index % 2]:
             with st.expander(topic, expanded=True):
                 for tip in tips:
                     st.markdown(f"- {tip}")
 
-    section_heading("If cyber financial fraud happens", "India — official reporting channels")
-    left, right = st.columns(2, gap="medium")
+    st.markdown(
+        '<div class="section-heading">Report cyber financial fraud in India</div>',
+        unsafe_allow_html=True,
+    )
+    left, right = st.columns(2)
     with left:
         st.markdown(
             """
             <div class="feature-card">
-                <div class="feature-icon">☎️</div>
-                <div class="mini-label">National cyber-fraud helpline</div>
-                <div style="font-family:Manrope;font-size:2rem;font-weight:800;color:#172b45;">1930</div>
+                <div class="feature-title">☎️ National cyber-fraud helpline</div>
+                <div class="metric-value">1930</div>
                 <div class="feature-text">
-                    Report cyber financial fraud promptly and contact your bank
-                    through a verified official channel.
+                    Contact the national cyber-fraud helpline promptly if you
+                    experience cyber financial fraud.
                 </div>
             </div>
             """,
@@ -998,82 +789,70 @@ elif selected_page == "🛡️  Fraud & Security":
         st.markdown(
             """
             <div class="feature-card">
-                <div class="feature-icon">🌐</div>
-                <div class="mini-label">National Cyber Crime Reporting Portal</div>
-                <div class="feature-title">cybercrime.gov.in</div>
+                <div class="feature-title">🌐 Cyber Crime Reporting Portal</div>
                 <div class="feature-text">
-                    Use the official portal to submit a cybercrime report.
-                    Keep relevant transaction details available for the report.
+                    Use the official National Cyber Crime Reporting Portal to
+                    report cybercrime.
+                    <br><br>
+                    <a href="https://cybercrime.gov.in/" target="_blank">
+                        Open cybercrime.gov.in
+                    </a>
                 </div>
-                <a href="https://cybercrime.gov.in/" target="_blank"
-                   style="color:#3478f6;font-size:.78rem;font-weight:800;">
-                   Open official reporting portal ↗
-                </a>
             </div>
             """,
             unsafe_allow_html=True,
         )
 
-    st.info(
-        "For urgent account or card issues, also contact your bank using a "
-        "verified official phone number or app."
+    st.caption(
+        "For urgent account or card issues, also contact your bank through a "
+        "verified official channel."
     )
-    render_footer()
 
 
 # ==========================================================
-# PAGE 3 — COMPLAINT REGISTRATION (DEMO)
+# COMPLAINT REGISTRATION (DEMO)
 # ==========================================================
-elif selected_page == "📝  Complaint Registration":
-    render_topline("CUSTOMER CARE")
+elif selected_page == "📝 Complaint Registration":
     page_header(
         "CUSTOMER CARE",
-        "Complaint Management",
-        "Create and review sample complaint records within this demonstration application.",
+        "Complaint Registration",
+        "Create and review a sample complaint record within this demo application.",
     )
 
-    st.markdown(
-        """
-        <div class="info-strip">
-            <b>Demo environment:</b> This form does not contact a real bank or
-            submit an actual complaint. Do not enter account numbers, card numbers,
-            OTPs, PINs, passwords, addresses or other sensitive personal information.
-        </div>
-        """,
-        unsafe_allow_html=True,
+    st.info(
+        "Demo only: this form does not contact a real bank or submit an actual "
+        "complaint. Do not enter account numbers, card numbers, OTPs, PINs, "
+        "passwords, addresses or other sensitive personal information."
     )
 
-    form_col, summary_col = st.columns([1.45, 0.85], gap="large")
+    with st.form("complaint_form", clear_on_submit=True):
+        complaint_category = st.selectbox(
+             "Complaint category",
+            [
+                "Failed UPI Transaction",
+                "ATM Cash Withdrawal Issue",
+                "Debit/Credit Card Issue",
+                "Internet/Mobile Banking Issue",
+                "Loan or EMI Query",
+                "Suspicious Transaction",
+                "Other",
+            ],
+        )
 
-    with form_col:
-        section_heading("Create a support case", "All fields are for demonstration")
-        with st.form("complaint_form", clear_on_submit=True):
-            complaint_category = st.selectbox(
-                "Complaint category",
-                [
-                    "Failed UPI Transaction",
-                    "ATM Cash Withdrawal Issue",
-                    "Debit/Credit Card Issue",
-                    "Internet/Mobile Banking Issue",
-                    "Loan or EMI Query",
-                    "Suspicious Transaction",
-                    "Other",
-                ],
-            )
-            complaint_description = st.text_area(
-                "Describe your issue",
-                placeholder=(
-                    "Explain what happened. Do not include confidential "
-                    "banking or personal information."
-                ),
-                max_chars=1000,
-                height=150,
-            )
-            submitted = st.form_submit_button(
-                "＋  Register demo complaint",
-                use_container_width=True,
-                type="primary",
-            )
+        complaint_description = st.text_area(
+            "Describe your issue",
+            placeholder=(
+                "Explain what happened. Do not include confidential "
+                "banking information."
+            ),
+            max_chars=1000,
+            height=140,
+        )
+
+        submitted = st.form_submit_button(
+            "Register demo complaint",
+            use_container_width=True,
+        )
 
         if submitted:
             if not complaint_description.strip():
@@ -1092,109 +871,74 @@ elif selected_page == "📝  Complaint Registration":
                     "category": complaint_category,
                     "description": complaint_description.strip(),
                     "status": "Received (Demo)",
-                    "created_at": datetime.now().strftime("%d %b %Y, %I:%M %p"),
                 }
                 st.session_state.complaints.append(complaint)
                 st.success("Demo complaint registered successfully.")
-                st.markdown(f"**Demo case ID:** `{complaint_id}`")
-
-    with summary_col:
-        section_heading("Case overview")
-        total_cases = len(st.session_state.complaints)
-        st.markdown(
-            f"""
-            <div class="surface-card">
-                <div class="mini-label">Total demo cases</div>
-                <div style="font-family:Manrope;font-size:2.2rem;font-weight:800;color:#172b45;margin:5px 0;">
-                    {total_cases}
-                </div>
-                <div class="surface-text">Cases created in this browser session</div>
-                <hr style="border:0;border-top:1px solid #e7edf4;margin:16px 0;">
-                <div class="mini-label">Processing status</div>
-                <div style="color:#15966a;font-weight:800;font-size:.86rem;margin-top:7px;">
-                    ● Demo records only
-                </div>
-                <div class="surface-text" style="margin-top:5px;">
-                    No real bank submission or backend case processing occurs.
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+                st.markdown(f"**Demo complaint ID:** `{complaint_id}`")
+                st.markdown("**Status:** Received (Demo)")
 
     if st.session_state.complaints:
-        section_heading("Complaint history", "Most recent cases first")
+        st.markdown(
+            '<div class="section-heading">Your demo complaints</div>',
+            unsafe_allow_html=True,
+        )
         for complaint in reversed(st.session_state.complaints):
-            with st.expander(
-                f"{complaint['id']}  ·  {complaint['category']}"
-            ):
-                detail_col, status_col = st.columns([2, 1])
-                with detail_col:
-                    st.write("**Description**")
-                    st.write(complaint["description"])
-                    st.caption(complaint.get("created_at", "Current session"))
-                with status_col:
-                    st.write("**Status**")
-                    st.success(complaint["status"])
+            with st.expander(complaint["id"]):
+                st.write("**Category:**", complaint["category"])
+                st.write("**Description:**", complaint["description"])
+                st.write("**Status:**", complaint["status"])
 
         st.caption(
-            "Demo complaint records remain only in the current Streamlit session "
+            "Demo complaint records are kept only in the current Streamlit session "
             "and are not stored in a permanent database."
         )
 
-    render_footer()
-
 
 # ==========================================================
-# PAGE 4 — ABOUT PROJECT
+# ABOUT PROJECT
 # ==========================================================
-elif selected_page == "ℹ️  About Project":
-    render_topline("PROJECT OVERVIEW")
+elif selected_page == "ℹ️ About Project":
     page_header(
         "PROJECT OVERVIEW",
         "About SmartBank AI",
-        "An academic demonstration of Generative AI and Retrieval-Augmented Generation for banking customer support.",
+        "An academic demonstration of Generative AI and Retrieval-Augmented Generation for banking support.",
     )
 
     st.markdown(
         """
-        <div class="hero">
+        <div class="hero-panel">
             <div class="hero-kicker">GENERATIVE AI + RETRIEVAL-AUGMENTED GENERATION</div>
-            <h2>Relevant documents. Context-aware answers.</h2>
+            <h2>Answers grounded in banking documents</h2>
             <p>
                 SmartBank AI retrieves relevant passages from sample banking
                 documents and provides them as context to a Large Language Model
-                to generate a response with source references.
+                to generate a response.
             </p>
-            <div class="hero-tags">
-                <span class="hero-tag">Python</span>
-                <span class="hero-tag">Streamlit</span>
-                <span class="hero-tag">FAISS</span>
-                <span class="hero-tag">Sentence Transformers</span>
-                <span class="hero-tag">Groq LLM</span>
-            </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    section_heading("Technology stack", "Tools used in this project")
+    st.markdown(
+        '<div class="section-heading">Technology stack</div>',
+        unsafe_allow_html=True,
+    )
+
     technologies = [
-        ("🐍", "Python", "Core programming language and application logic"),
-        ("🖥️", "Streamlit", "Interactive multi-page web application"),
-        ("⚡", "Groq API", "Large Language Model inference"),
-        ("🔎", "Sentence Transformers", "Converts text into semantic embeddings"),
-        ("🧭", "FAISS", "Vector similarity search and retrieval"),
-        ("📚", "RAG", "Grounds responses in retrieved document context"),
+        ("🐍 Python", "Core programming language"),
+        ("🖥️ Streamlit", "Interactive web application"),
+        ("⚡ Groq API", "Large Language Model inference"),
+        ("🔎 Sentence Transformers", "Convert text into semantic embeddings"),
+        ("🧭 FAISS", "Vector similarity search and retrieval"),
+        ("📚 RAG", "Document-grounded question answering"),
     ]
 
-    tech_columns = st.columns(3, gap="medium")
-    for index, (icon, technology, purpose) in enumerate(technologies):
+    tech_columns = st.columns(3)
+    for index, (technology, purpose) in enumerate(technologies):
         with tech_columns[index % 3]:
             st.markdown(
                 f"""
                 <div class="feature-card">
-                    <div class="feature-icon">{icon}</div>
                     <div class="feature-title">{technology}</div>
                     <div class="feature-text">{purpose}</div>
                 </div>
@@ -1202,51 +946,38 @@ elif selected_page == "ℹ️  About Project":
                 unsafe_allow_html=True,
             )
 
-    section_heading("How the system works", "Retrieval-Augmented Generation workflow")
-    workflow = [
-        ("01", "Customer question", "A user submits a banking-related question."),
-        ("02", "Text embedding", "The question is converted into a vector representation."),
-        ("03", "FAISS retrieval", "Similar chunks are searched in the indexed documents."),
-        ("04", "Context assembly", "Relevant document passages are added to the prompt."),
-        ("05", "LLM response", "The Groq-hosted model generates a contextual answer."),
-        ("06", "Source display", "The app displays the response and retrieved source filenames."),
-    ]
+    st.markdown(
+        '<div class="section-heading">System workflow</div>',
+        unsafe_allow_html=True,
+    )
+    st.code(
+        "Customer question\n"
+        "       ↓\n"
+        "Text embedding\n"
+        "       ↓\n"
+        "FAISS similarity search\n"
+        "       ↓\n"
+        "Relevant banking document chunks\n"
+        "       ↓\n"
+        "Groq LLM with retrieved context\n"
+        "       ↓\n"
+        "AI-generated response with source filenames",
+        language="text",
+    )
 
-    for number, title, description in workflow:
-        st.markdown(
-            f"""
-            <div style="display:flex;gap:14px;align-items:flex-start;background:#fff;
-                        border:1px solid #e4eaf2;border-radius:12px;padding:13px 15px;
-                        margin:7px 0;">
-                <div style="background:#eaf1ff;color:#3478f6;border-radius:9px;
-                            min-width:36px;height:36px;display:flex;align-items:center;
-                            justify-content:center;font-weight:800;font-size:.75rem;">
-                    {number}
-                </div>
-                <div>
-                    <div style="color:#1b304b;font-size:.84rem;font-weight:800;">{title}</div>
-                    <div style="color:#7b899b;font-size:.75rem;line-height:1.5;">{description}</div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-    section_heading("Project scope and limitations")
+    st.markdown(
+        '<div class="section-heading">Project scope</div>',
+        unsafe_allow_html=True,
+    )
     st.markdown(
         """
-        <div class="surface-card">
-            <ul style="color:#718096;font-size:.82rem;line-height:1.9;margin-bottom:0;">
-                <li>Informational banking support using sample documents.</li>
-                <li>Retrieval of relevant banking policy content.</li>
-                <li>Context-aware responses from a Large Language Model.</li>
-                <li>English and Telugu response options.</li>
-                <li>Fraud awareness and security guidance.</li>
-                <li>Demonstration complaint registration.</li>
-            </ul>
-        </div>
-        """,
-        unsafe_allow_html=True,
+        - Informational banking support using sample documents.
+        - Retrieval of relevant banking policy content.
+        - Context-aware responses from a Large Language Model.
+        - English and Telugu response options.
+        - Fraud awareness and security guidance.
+        - Demonstration complaint registration.
+        """
     )
 
     st.warning(
@@ -1254,4 +985,3 @@ elif selected_page == "ℹ️  About Project":
         "accounts, perform financial transactions, or submit actual banking "
         "complaints. The sample documents are not official bank policies."
     )
-    render_footer()
